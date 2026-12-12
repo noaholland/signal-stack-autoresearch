@@ -17,7 +17,7 @@ CFG = dict(
     carry_kind="z",
     carry_zwin=60,                                # z-score lookback (days)
     fit_net=False,                                # fit() scores components net of 5 bp/side
-    cal_kind="weekend",                               # turn of month: long over last day .. 3rd day
+    cal_kind="tom",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
     combiner="equal",
     vol_target=0.2,                              # e.g. 0.5 = 50% annualised, None = off
