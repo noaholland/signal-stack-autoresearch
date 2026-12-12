@@ -12,7 +12,7 @@ CFG = dict(
     stack=["trend", "carry", "calendar"],   # components combined into the stack
     trend_kind="tsmom",                           # time-series momentum, sign of L-day return
     trend_lb=42,
-    carry_win=5,                                  # 7d mean funding ...
+    carry_win=3,                                  # 7d mean funding ...
     carry_neutral=0.0003,                         # ... vs neutral 0.01%/8h = 3 bp/day
     carry_kind="z",
     carry_zwin=60,                                # z-score lookback (days)
