@@ -10,9 +10,12 @@ import pandas as pd
 
 CFG = dict(
     stack=["trend", "carry", "calendar"],   # components combined into the stack
-    trend_kind="tsmom", trend_lb=28,              # time-series momentum, sign of 28-day return
-    carry_win=7, carry_neutral=0.0003,            # 7d mean funding vs neutral 0.01%/8h = 3 bp/day
+    trend_kind="tsmom",                           # time-series momentum, sign of L-day return
+    trend_lb=28,
+    carry_win=7,                                  # 7d mean funding ...
+    carry_neutral=0.0003,                         # ... vs neutral 0.01%/8h = 3 bp/day
     carry_kind="sign",
+    fit_net=False,                                # fit() scores components net of 5 bp/side
     cal_kind="tom",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
     combiner="equal",
@@ -84,7 +87,8 @@ def _component_pnl(sig, df):
     # gross of costs: signal set at close d earns ret and pays funding over d+1
     r = df.ret.shift(-1)
     f = df.fund.shift(-1)
-    return sig.mul(r, axis=0).sub(sig.mul(f, axis=0)).where(r.notna() & f.notna())
+    cost = 0.0005 * sig.diff().abs() if CFG["fit_net"] else 0.0
+    return sig.mul(r, axis=0).sub(sig.mul(f, axis=0)).sub(cost).where(r.notna() & f.notna())
 
 
 def fit(df):
