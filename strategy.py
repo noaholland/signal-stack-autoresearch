@@ -16,7 +16,7 @@ CFG = dict(
     carry_neutral=0.0003,                         # ... vs neutral 0.01%/8h = 3 bp/day
     carry_kind="z",
     fit_net=False,                                # fit() scores components net of 5 bp/side
-    cal_kind="tom",                               # turn of month: long over last day .. 3rd day
+    cal_kind="weekend",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
     combiner="equal",
     vol_target=None,                              # e.g. 0.5 = 50% annualised, None = off
