@@ -15,6 +15,7 @@ CFG = dict(
     carry_win=3,                                  # 7d mean funding ...
     carry_neutral=0.0003,                         # ... vs neutral 0.01%/8h = 3 bp/day
     carry_kind="z",
+    carry_zwin=90,                                # z-score lookback (days)
     fit_net=False,                                # fit() scores components net of 5 bp/side
     cal_kind="weekend",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
@@ -47,8 +48,9 @@ def sig_carry(df):
     if CFG["carry_kind"] == "sign":
         s = -_sign(f - CFG["carry_neutral"])
     elif CFG["carry_kind"] == "z":
-        m = df.fund.rolling(180, min_periods=60).mean()
-        sd = df.fund.rolling(180, min_periods=60).std()
+        zw = CFG.get("carry_zwin", 180)
+        m = df.fund.rolling(zw, min_periods=min(60, zw)).mean()
+        sd = df.fund.rolling(zw, min_periods=min(60, zw)).std()
         s = -np.tanh((f - m) / sd)
     else:
         raise ValueError(CFG["carry_kind"])
