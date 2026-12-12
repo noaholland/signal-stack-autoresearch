@@ -21,5 +21,9 @@
  "metrics": "eval.stats (Sharpe with Lo/Mertens 95% CI, ann ret, ann vol, MDD on compounded equity, turnover, avg gross); raw and overlay singles; buy-and-hold; component P&L correlations (raw rules, incl. 1d MR control); stationary block bootstrap of Sharpe difference (report.stationary_bootstrap_diff: mean block 10, 5000 reps, seed 7); top-5/top-10 day concentration; PSR vs 0 (no deflation on the new asset: zero configs were scored on it).",
  "verdict_rule_primary": "hold-out Sharpe(stack) - Sharpe(best overlay single), bootstrap p(<=0): REPLICATES if diff>0 and p<=0.10; DIRECTIONALLY CONSISTENT if diff>0 and p>0.10; DOES NOT REPLICATE if diff<=0",
  "secondary": ["hold-out stack vs best raw single (same bootstrap)", "trend-carry raw P&L correlation negative in both windows (BTC: -0.30 / -0.35)"],
+ "data_decisions_before_scoring": {
+  "ETHUSDT": "clean: 7,718 funding prints all at 8h spacing, 0 zero-volume perp bars, no spot/perp return gap > 20%. Used as fetched.",
+  "SOLUSDT": "Binance ran 2h/4h funding 2022-11-09..2022-11-18 (FTX crash; 101 non-8h prints), which eval.load() would turn into NaN funding days and abort. Fix (data only, decided after the audit and before any scoring): normalise_funding.py sums prints into the 00/08/16 UTC 8h slots; daily funding totals unchanged (max diff 7e-18). Raw file kept as funding_raw.csv. Also noted: spot/perp close gap 20% on 2022-11-09 (spot 14.08 vs perp 11.70), a real dislocation, left as is."
+ },
  "handcheck": "ETH hold-out day 2026-06-06 (same date as BTC hand check, chosen before seeing ETH data) rebuilt with numpy from raw CSVs and matched to runs/xasset/ETHUSDT/holdout_daily.csv to 1e-10"
 }
