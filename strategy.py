@@ -15,7 +15,7 @@ CFG = dict(
     carry_kind="sign",
     cal_kind="tom",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
-    combiner="equal",
+    combiner="sharpe",
     vol_target=None,                              # e.g. 0.5 = 50% annualised, None = off
     vol_win=30,
 )
