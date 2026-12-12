@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 CFG = dict(
-    stack=["trend", "carry", "calendar", "mr"],   # components combined into the stack
+    stack=["trend", "carry", "calendar"],   # components combined into the stack
     trend_kind="tsmom",                           # time-series momentum, sign of L-day return
     trend_lb=56,
     carry_win=3,                                  # 7d mean funding ...
