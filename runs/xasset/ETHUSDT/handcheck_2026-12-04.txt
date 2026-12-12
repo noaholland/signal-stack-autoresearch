@@ -1,0 +1,19 @@
+ETHUSDT P&L day 2026-12-04: position set at close of 2026-12-03
+  close 2026-12-03 = 1614.46, close 42d earlier = 2389.14 -> trend -1
+  funding: 3d mean 2.009 bp/day, 60d mean 0.944, sd 1.095 -> z +0.9726 -> carry -0.74986
+  calendar (next day Fri) 0
+  vol60 0.5177 -> scale 0.2/vol = 0.38631
+  raw = (-1 -0.74986 +0)/3 = -0.58329; position = raw x scale = -0.225327
+previous position (close of 2026-12-02):
+  close 2026-12-02 = 1647.16, close 42d earlier = 2473.76 -> trend -1
+  funding: 3d mean 2.164 bp/day, 60d mean 0.949, sd 1.098 -> z +1.1062 -> carry -0.80273
+  calendar (next day Thu) 0
+  vol60 0.5201 -> scale 0.2/vol = 0.38454
+  raw = (-1 -0.80273 +0)/3 = -0.60091; position = raw x scale = -0.231071
+perp close 2026-12-03 1613.95 -> 2026-12-04 1413.94: ret -0.123926
+funding prints ['0.317bp', '0.757bp', '0.771bp'] sum 1.8453 bp
+gross   = -0.225327 x -0.123926 = +279.2383 bp
+funding = --0.225327 x +0.00018453 = +0.4158 bp
+cost    = -5bp x |-0.225327 - -0.231071| = -0.0287 bp
+net     = +279.6254 bp of notional
+code: pos_held -0.225327 net +279.6254 bp; diff 3.47e-13 bp -> MATCH
