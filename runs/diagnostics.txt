@@ -1,0 +1,11 @@
+val: days 1441, total net +0.3424, top-5 days +0.1102 (32% of total), top-10 57%
+  top days: [('2023-08-17', 284.4), ('2023-02-15', 218.3), ('2023-10-01', 211.5), ('2022-09-13', 195.5), ('2025-10-12', 192.2)]
+  Sharpe ex top-5 days +0.845
+  cost drag -0.0508, funding -0.0180, gross +0.4112
+  avg |position| 0.133, share of days short 38%, long 62%
+  Sharpe by year: {'2022': 0.12, '2023': 2.82, '2024': 0.77, '2025': 0.91}
+holdout: days 365, total net +0.1768, top-5 days +0.1121 (63% of total), top-10 100%
+  top days: [('2026-06-02', 248.9), ('2026-12-03', 240.4), ('2026-08-19', 222.7), ('2026-12-04', 210.7), ('2026-11-05', 198.5)]
+  Sharpe ex top-5 days +1.007
+  cost drag -0.0151, funding +0.0010, gross +0.1910
+  avg |position| 0.170, share of days short 46%, long 54%

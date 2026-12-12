@@ -1,0 +1,19 @@
+P&L day 2026-06-06: position set at close of 2026-06-05
+  close 2026-06-05 = 61056.47, close 42d earlier = 77437.13 -> trend -1
+  funding: 3d mean 0.539 bp/day, 60d mean 0.165, sd 1.392 -> z +0.2684 -> carry -0.26215
+  calendar (next day Sat) 1
+  vol60 0.3896 -> scale 0.2/vol = 0.51329
+  raw = (-1 -0.26215 +1)/3 = -0.08738; position = raw x scale = -0.044853
+previous position (close of 2026-06-04):
+  close 2026-06-04 = 63885.99, close 42d earlier = 78257.48 -> trend -1
+  funding: 3d mean 1.373 bp/day, 60d mean 0.180, sd 1.392 -> z +0.8570 -> carry -0.69472
+  calendar (next day Fri) 0
+  vol60 0.3742 -> scale 0.2/vol = 0.53445
+  raw = (-1 -0.69472 +0)/3 = -0.56491; position = raw x scale = -0.301915
+perp close 2026-06-05 61022.00 -> 2026-06-06 60849.70: ret -0.002824
+funding prints ['0.268bp', '-0.051bp', '-0.283bp'] sum -0.0664 bp
+gross   = -0.044853 x -0.002824 = +1.2664 bp
+funding = --0.044853 x -0.00000664 = -0.0030 bp
+cost    = -5bp x |-0.044853 - -0.301915| = -1.2853 bp
+net     = -0.0218 bp of notional
+code (runs/holdout_daily.csv): pos_held -0.044853 net -0.0218 bp; diff 1.08e-13 bp -> MATCH
