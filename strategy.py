@@ -10,7 +10,7 @@ import pandas as pd
 
 CFG = dict(
     stack=["trend", "carry", "calendar"],   # components combined into the stack
-    trend_kind="tsmom",                           # time-series momentum, sign of L-day return
+    trend_kind="multi",                           # time-series momentum, sign of L-day return
     trend_lb=42,
     carry_win=3,                                  # 7d mean funding ...
     carry_neutral=0.0003,                         # ... vs neutral 0.01%/8h = 3 bp/day
@@ -36,6 +36,8 @@ def sig_trend(df):
         return _sign(c / c.shift(L) - 1)
     if k == "ma":
         return _sign(c.rolling(L // 4).mean() - c.rolling(L).mean())
+    if k == "multi":
+        return sum(_sign(c / c.shift(l) - 1) for l in (L // 2, L, 2 * L)) / 3
     if k == "tsmom_cont":
         r = np.log(c).diff()
         z = np.log(c / c.shift(L)) / (r.rolling(90).std() * np.sqrt(L))
