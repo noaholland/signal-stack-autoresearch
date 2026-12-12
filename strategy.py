@@ -19,7 +19,7 @@ CFG = dict(
     cal_kind="weekend",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
     combiner="equal",
-    vol_target=None,                              # e.g. 0.5 = 50% annualised, None = off
+    vol_target=0.3,                              # e.g. 0.5 = 50% annualised, None = off
     vol_win=30,
 )
 
