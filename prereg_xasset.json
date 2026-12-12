@@ -1,0 +1,25 @@
+{
+ "purpose": "Independent cross-asset check of the frozen BTC signal stack (card t_12355b0f). No tuning: the iteration-21 config is applied unchanged to other Binance USDT-M perps.",
+ "stage": "1-protocol (committed before any ETH/SOL data was fetched)",
+ "frozen": {
+  "eval_py_sha256": "57e69771c964a18384728e70d2a205d8bf21f36d10e7470bb41c42a8578eab02",
+  "strategy_py_commit": "747becd",
+  "cfg": {"stack": ["trend", "carry", "calendar"], "trend_kind": "tsmom", "trend_lb": 42, "carry_win": 3,
+          "carry_neutral": 0.0003, "carry_kind": "z", "carry_zwin": 60, "fit_net": false, "cal_kind": "weekend",
+          "mr_lb": 1, "combiner": "equal", "vol_target": 0.2, "vol_win": 60},
+  "cost_per_side": 0.0005,
+  "windows": {"validation": ["2022-01-01", "2025-12-11"], "holdout": ["2025-12-12", "2026-12-11"]}
+ },
+ "assets": ["ETHUSDT", "SOLUSDT (only if spot, perp and funding cover the validation warm-up; otherwise reported as skipped)"],
+ "data": "Binance public REST: spot daily klines, USDT-M perp daily klines, perp funding prints. Fetched by fetch_xasset.py into data/xasset/<SYM>/. Loaded by eval.load() unchanged (only the module's DATA path is pointed at the asset folder).",
+ "runs_per_asset": "validation once (scoring only, used solely to pick the comparators by the BTC rule), then hold-out once behind runs/xasset/<SYM>/holdout.lock",
+ "comparator_rule": {
+  "best_raw_single": "component of the stack (trend, carry, calendar) with the highest validation Sharpe as a raw rule, picked on that asset's own validation window",
+  "best_overlay_single": "same, with the stack's 20%/60d vol-target overlay applied",
+  "note": "picked comparators are written to section 'stage2' of this file and committed before the hold-out run"
+ },
+ "metrics": "eval.stats (Sharpe with Lo/Mertens 95% CI, ann ret, ann vol, MDD on compounded equity, turnover, avg gross); raw and overlay singles; buy-and-hold; component P&L correlations (raw rules, incl. 1d MR control); stationary block bootstrap of Sharpe difference (report.stationary_bootstrap_diff: mean block 10, 5000 reps, seed 7); top-5/top-10 day concentration; PSR vs 0 (no deflation on the new asset: zero configs were scored on it).",
+ "verdict_rule_primary": "hold-out Sharpe(stack) - Sharpe(best overlay single), bootstrap p(<=0): REPLICATES if diff>0 and p<=0.10; DIRECTIONALLY CONSISTENT if diff>0 and p>0.10; DOES NOT REPLICATE if diff<=0",
+ "secondary": ["hold-out stack vs best raw single (same bootstrap)", "trend-carry raw P&L correlation negative in both windows (BTC: -0.30 / -0.35)"],
+ "handcheck": "ETH hold-out day 2026-06-06 (same date as BTC hand check, chosen before seeing ETH data) rebuilt with numpy from raw CSVs and matched to runs/xasset/ETHUSDT/holdout_daily.csv to 1e-10"
+}
