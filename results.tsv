@@ -1,0 +1,28 @@
+# started 1797105778 2026-12-12T20:02:58.317134Z eval.py sha256 57e69771c964a18384728e70d2a205d8bf21f36d10e7470bb41c42a8578eab02
+iter	commit	val_sharpe	best_kept	status	trend	carry	calendar	mr	best_single	stack_mdd	stack_turnover	elapsed_min	description
+0	ddde9fd	-0.0468	-0.0468	keep	+0.474	-0.069	-0.340	-0.430	trend:0.4745	-0.301	103.9	0.0	baseline: equal-weight trend(tsmom28)+carry(7d sign)+calendar(TOM)+mr(1d)
+1	10ed93d	-0.1634	-0.0468	discard	+0.474	-0.069	-0.340	-0.430	trend:0.4745	-0.335	139.6	0.2	combiner: in-sample Sharpe weights (neg SR -> 0), refit each 91d
+2	6a0a1b5	0.2351	0.2351	keep	+0.474	-0.069	-0.340	-0.430	trend:0.4745	-0.357	33.9	0.4	drop mean-reversion control from the stack (equal weight trend+carry+calendar)
+3	cdf10f3	0.2338	0.2351	discard	+0.474	-0.069	-0.340	-0.430	trend:0.4745	-0.466	45.1	0.6	combiner: in-sample Sharpe weights scored net of costs (fit_net)
+4	a561536	0.3040	0.3040	keep	+0.521	-0.069	-0.340	-0.430	trend:0.5209	-0.325	25.3	1.1	trend lookback 28 -> 56 days
+5	abb3858	0.5163	0.5163	keep	+0.521	+0.104	-0.340	-0.430	trend:0.5209	-0.347	27.8	1.2	carry: funding z-score vs trailing 180d (contrarian, tanh) instead of sign vs 3bp neutral
+6	fc96d4e	0.6635	0.6635	keep	+0.521	+0.104	+0.029	-0.430	trend:0.5209	-0.332	52.0	1.3	calendar: weekend (long Sat+Sun) instead of turn-of-month
+7	04857b7	0.4853	0.6635	discard	+0.521	+0.104	+0.029	-0.430	trend:0.5209	-0.269	62.6	1.4	combiner: inverse-vol weights (in-sample component P&L vol), refit each 91d
+8	3f5b904	0.5938	0.6635	discard	+0.466	+0.104	+0.029	-0.430	trend:0.4660	-0.201	44.1	1.5	trend: continuous vol-scaled tsmom (tanh z) instead of sign
+9	a5005ca	0.8664	0.8664	keep	+0.521	+0.104	+0.029	-0.430	trend:0.5209	-0.213	35.1	1.6	vol targeting: scale stack to 30% ann. vol (30d realised, cap 1x)
+10	c5a8137	0.6886	0.8664	discard	+0.465	+0.104	+0.029	-0.430	trend:0.4650	-0.106	32.9	1.7	trend lookback 56 -> 90 days
+11	0cbcef3	0.9762	0.9762	keep	+0.521	+0.325	+0.029	-0.430	trend:0.5209	-0.218	38.8	1.8	carry: funding smoothing window 7 -> 3 days
+12	297e73b	0.8795	0.9762	discard	+0.521	+0.158	+0.029	-0.430	trend:0.5209	-0.199	47.1	1.9	carry: funding smoothing window 3 -> 1 day
+13	27acf87	0.1689	0.9762	discard	+0.521	+0.325	+0.029	-0.430	trend:0.5209	-0.178	75.4	1.9	add mean-reversion control back into the stack (4 components, equal weight)
+14	b970b8a	0.8692	0.9762	discard	+0.521	+0.325	+0.029	-0.430	trend:0.5209	-0.290	29.1	2.0	drop calendar from the stack (trend+carry only)
+15	b1ac559	1.0126	1.0126	keep	+0.521	+0.325	+0.029	-0.430	trend:0.5209	-0.156	26.6	2.1	vol target 30% -> 20%
+16	32ed69a	1.0606	1.0606	keep	+0.521	+0.325	+0.029	-0.430	trend:0.5209	-0.136	24.4	2.2	vol-target estimation window 30 -> 60 days
+17	a23cc82	0.7205	1.0606	discard	+0.521	+0.325	+0.029	-0.430	trend:0.5209	-0.216	18.2	2.3	combiner: in-sample Sharpe weights net of costs (fit_net on)
+18	a612ab6	0.4648	1.0606	discard	+0.048	+0.325	+0.029	-0.430	carry:0.3246	-0.090	21.8	2.4	trend: MA crossover 14/56 instead of 56d tsmom
+19	b91258f	1.0674	1.0674	keep	+0.521	+0.547	+0.029	-0.430	carry:0.5470	-0.136	25.2	2.6	carry: z-score lookback 180 -> 90 days
+20	a1dde34	1.1572	1.1572	keep	+0.603	+0.547	+0.029	-0.430	trend:0.6025	-0.083	25.3	2.7	trend lookback 56 -> 42 days
+21	154cc20	1.1715	1.1715	keep	+0.603	+0.600	+0.029	-0.430	trend:0.6025	-0.071	25.7	2.9	carry: z-score lookback 90 -> 60 days
+22	265f94e	1.1675	1.1715	discard	+0.603	+0.600	+0.029	-0.430	trend:0.6025	-0.072	25.2	3.1	vol-target estimation window 60 -> 90 days
+23	37e9aa7	0.9641	1.1715	discard	+0.603	+0.600	-0.340	-0.430	trend:0.6025	-0.098	16.5	3.2	calendar: retest turn-of-month instead of weekend in current config
+24	dcf6d93	1.1631	1.1715	discard	+0.603	+0.535	+0.029	-0.430	trend:0.6025	-0.075	23.9	3.3	carry: funding smoothing window 3 -> 5 days
+25	0e087ff	1.0812	1.1715	discard	+0.447	+0.600	+0.029	-0.430	carry:0.6003	-0.064	24.4	3.5	trend: average sign of 21/42/84d returns (multi-horizon) instead of single 42d
