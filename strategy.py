@@ -15,7 +15,7 @@ CFG = dict(
     carry_win=3,                                  # 7d mean funding ...
     carry_neutral=0.0003,                         # ... vs neutral 0.01%/8h = 3 bp/day
     carry_kind="z",
-    carry_zwin=90,                                # z-score lookback (days)
+    carry_zwin=60,                                # z-score lookback (days)
     fit_net=False,                                # fit() scores components net of 5 bp/side
     cal_kind="weekend",                               # turn of month: long over last day .. 3rd day
     mr_lb=1,                                      # short-term reversal (control)
