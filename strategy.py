@@ -21,7 +21,7 @@ CFG = dict(
     mr_lb=1,                                      # short-term reversal (control)
     combiner="equal",
     vol_target=0.2,                              # e.g. 0.5 = 50% annualised, None = off
-    vol_win=60,
+    vol_win=90,
 )
 
 
