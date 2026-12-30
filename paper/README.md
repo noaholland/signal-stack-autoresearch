@@ -4,13 +4,13 @@ The iteration-21 stack (`strategy.CFG`, trend + funding carry + weekend calendar
 run forward on Binance USDT-M perps with no changes after the hold-out. Nothing is traded: positions are
 declared in this file before the day they apply to, and scored the next day.
 
-Last completed day: **2026-12-28** · days tracked: **17**
+Last completed day: **2026-12-29** · days tracked: **18**
 
-| Asset | Days | Cumulative net (bp) | Live Sharpe (ann.) | Position held over 2026-12-29 |
+| Asset | Days | Cumulative net (bp) | Live Sharpe (ann.) | Position held over 2026-12-30 |
 |---|---|---|---|---|
-| BTC | 17 | -94.8 | -4.56 | -0.071 |
-| ETH | 17 | -135.9 | -4.43 | -0.092 |
-| SOL | 17 | -81.1 | -3.53 | -0.057 |
+| BTC | 18 | -81.1 | -3.72 | -0.072 |
+| ETH | 18 | -114.4 | -3.55 | -0.092 |
+| SOL | 18 | -74.3 | -3.13 | -0.065 |
 
 ![equity](equity.png)
 
